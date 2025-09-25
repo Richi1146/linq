@@ -55,23 +55,26 @@ class Program
     // Ejemplo 4: LINQ con Entity Framework Core (base de datos)
     using (var db = new Sprint2.Data.MysqlDbContext())
     {
-      // Usuarios con email de Gmail
-      var usuariosGmail = from u in db.users
-                where u.Email.Contains("gmail")
-                select u;
-      Console.WriteLine("Usuarios con email de Gmail:");
+      // Usuarios con email de Gmail (solo los primeros 10)
+      var usuariosGmail = (from u in db.users
+                           where u.Email.Contains("example")
+                           select u)
+                           .Take(10); // Limita a los primeros 10 resultados
+      Console.WriteLine("Primeros 10 usuarios con email de 'example':");
       foreach (var u in usuariosGmail)
       {
         Console.WriteLine($"{u.Name} - {u.Email}");
       }
+      // Salto de línea para separar ejemplos en consola
+      Console.WriteLine();
     
       // Contar usuarios cuyo nombre empieza por 'A'
       var cantidad = db.users.Count(u => u.Name.StartsWith("A"));
       Console.WriteLine($"Cantidad de usuarios cuyo nombre empieza por 'A': {cantidad}");
-    
+      
       // Proyección: obtener solo nombres y correos
-      var datos = db.users.Select(u => new { u.Name, u.Email });
-      Console.WriteLine("Nombres y correos de usuarios:");
+      var datos = db.users.Select(u => new { u.Name, u.Email }).Take(10); // Solo los primeros 10
+      Console.WriteLine("Nombres y correos de los primeros 10 usuarios:");
       foreach (var d in datos)
       {
         Console.WriteLine($"{d.Name} - {d.Email}");

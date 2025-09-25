@@ -7,13 +7,13 @@ public class UserController
 {
     
     // 🔹 READ (todos)
-    public List<User> Index()
-    {
-        using (var db = new MysqlDbContext())
-        {
-            return db.users.ToList();
-        }
-    }
+    // public List<User> Index()
+    // {
+    //     using (var db = new MysqlDbContext())
+    //     {
+    //         return db.users.ToList();
+    //     }
+    // }
 
   
 }
